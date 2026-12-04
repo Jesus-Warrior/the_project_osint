@@ -1,0 +1,13 @@
+# Núcleo
+numpy
+pandas
+requests
+matplotlib
+scipy
+folium
+# Módulos opcionales de la GUI
+textblob
+vaderSentiment
+opencv-python
+# Pruebas
+pytest
