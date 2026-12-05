@@ -20,7 +20,7 @@ varias utilidades de **OSINT** (inteligencia de fuentes abiertas), **DFIR**
 único archivo Python autocontenido. Está pensada para laboratorios, CTF,
 auditorías internas y aprendizaje, no para operaciones no autorizadas.
 
-El archivo `../darkvaderpsy.py` es un **artefacto generado**: se construye a
+El archivo `darkvaderpsy.py` es un **artefacto generado**: se construye a
 partir de las partes modulares de esta carpeta mediante `build_single.py`.
 Edita las partes, nunca el archivo generado.
 
@@ -44,7 +44,7 @@ Este proyecto mantiene un modelo **modular → archivo único**:
 - Las partes viven en esta carpeta (`darkvaderpsy_gui.py`, `generate_circle.py`,
   `triangulationv1.py`, `Nikto-Nmap-Amass.sh`).
 - `build_single.py` embebe esas partes como literales en `_SRC` y `_RECON_SH`
-  dentro de `../darkvaderpsy.py`.
+  dentro de `darkvaderpsy.py`.
 - Los módulos embebidos se cargan de forma perezosa con `_embedded()` (no se
   importan `scipy`/`pandas` al arrancar) y el script de recon se escribe en un
   directorio temporal con permisos `0700` mediante `_recon_script()`.
@@ -103,9 +103,9 @@ Cada módulo deja sus resultados en `output/`:
 ### Compilar el archivo único y ejecutar pruebas
 
 ```bash
-python3 build_single.py              # regenera ../darkvaderpsy.py y lo verifica
-python3 -m pytest -q                 # pruebas contra las partes sueltas
-DVP_SINGLE=1 python3 -m pytest -q    # pruebas contra los módulos embebidos del archivo único
+python3 dev/build_single.py          # regenera darkvaderpsy.py
+cd dev && python3 -m pytest -q       # pruebas contra las partes sueltas
+cd dev && DVP_SINGLE=1 python3 -m pytest -q
 ```
 
 - `DVP_SINGLE` solo se activa con `1`, `true`, `yes` u `on`; cualquier otro
@@ -118,16 +118,18 @@ DVP_SINGLE=1 python3 -m pytest -q    # pruebas contra los módulos embebidos del
 
 ### Estructura
 
+Los archivos de desarrollo están en `dev/` (el generado `darkvaderpsy.py` vive en la raíz).
+
 | Archivo | Papel |
 |---|---|
-| `darkvaderpsy_gui.py` | Interfaz y módulos propios (sentimiento, rostros, objetos, metadatos, OSINT, recon, círculo, triangulación) |
-| `generate_circle.py` | Generación del círculo geodésico en KML |
-| `triangulationv1.py` | Trilateración con OpenCellID / Unwired Labs y mapa folium |
-| `Nikto-Nmap-Amass.sh` | Script de reconocimiento Amass → Nmap → Nikto |
-| `build_single.py` | Genera y verifica `../darkvaderpsy.py` |
-| `test_build_single.py` | Pruebas del build, integridad y modo `DVP_SINGLE` |
-| `test_integration_smoke.py` | Humo de integración: círculo, puente de logs, guard Linux, `_kill`/`spare` |
-| `conftest.py` | Con `DVP_SINGLE=1` registra los módulos embebidos para las pruebas |
+| `dev/darkvaderpsy_gui.py` | Interfaz y módulos propios (sentimiento, rostros, objetos, metadatos, OSINT, recon, círculo, triangulación) |
+| `dev/generate_circle.py` | Generación del círculo geodésico en KML |
+| `dev/triangulationv1.py` | Trilateración con OpenCellID / Unwired Labs y mapa folium |
+| `dev/Nikto-Nmap-Amass.sh` | Script de reconocimiento Amass → Nmap → Nikto |
+| `dev/build_single.py` | Genera y verifica `darkvaderpsy.py` |
+| `dev/test_build_single.py` | Pruebas del build, integridad y modo `DVP_SINGLE` |
+| `dev/test_integration_smoke.py` | Humo de integración: círculo, puente de logs, guard Linux, `_kill`/`spare` |
+| `dev/conftest.py` | Con `DVP_SINGLE=1` registra los módulos embebidos para las pruebas |
 
 ### Seguridad y buenas prácticas
 
@@ -170,7 +172,7 @@ reconnaissance** utilities into a single self-contained Python file. It is
 meant for labs, CTFs, internal audits and learning — not for unauthorized
 operations.
 
-`../darkvaderpsy.py` is a **generated artifact** built from the modular parts in
+`darkvaderpsy.py` is a **generated artifact** built from the modular parts in
 this folder by `build_single.py`. Edit the parts, never the generated file.
 
 ### Modules
@@ -193,7 +195,7 @@ The project follows a **modular → single-file** model:
 - The parts live in this folder (`darkvaderpsy_gui.py`, `generate_circle.py`,
   `triangulationv1.py`, `Nikto-Nmap-Amass.sh`).
 - `build_single.py` embeds those parts as literals in `_SRC` and `_RECON_SH`
-  inside `../darkvaderpsy.py`.
+  inside `darkvaderpsy.py`.
 - Embedded modules are loaded lazily by `_embedded()` (so `scipy`/`pandas` are
   not imported at startup), and the recon script is written to a temporary
   directory with `0700` permissions by `_recon_script()`.
@@ -251,9 +253,9 @@ Each module writes its results to `output/`:
 ### Building the single file and running tests
 
 ```bash
-python3 build_single.py              # regenerates and verifies ../darkvaderpsy.py
-python3 -m pytest -q                 # tests against the loose parts
-DVP_SINGLE=1 python3 -m pytest -q    # tests against the embedded modules in the single file
+python3 dev/build_single.py          # regenerates darkvaderpsy.py
+cd dev && python3 -m pytest -q       # tests against the loose parts
+cd dev && DVP_SINGLE=1 python3 -m pytest -q
 ```
 
 - `DVP_SINGLE` only activates with `1`, `true`, `yes` or `on`; any other value
@@ -266,16 +268,18 @@ DVP_SINGLE=1 python3 -m pytest -q    # tests against the embedded modules in the
 
 ### Layout
 
+Development files live in `dev/` (the generated `darkvaderpsy.py` is at the repo root).
+
 | File | Role |
 |---|---|
-| `darkvaderpsy_gui.py` | GUI and built-in modules (sentiment, faces, objects, metadata, OSINT, recon, circle, triangulation) |
-| `generate_circle.py` | Geodesic KML circle generation |
-| `triangulationv1.py` | OpenCellID / Unwired Labs trilateration and folium map |
-| `Nikto-Nmap-Amass.sh` | Amass → Nmap → Nikto reconnaissance script |
-| `build_single.py` | Generates and verifies `../darkvaderpsy.py` |
-| `test_build_single.py` | Build, integrity and `DVP_SINGLE` mode tests |
-| `test_integration_smoke.py` | Integration smoke tests: circle, log bridge, Linux guard, `_kill`/`spare` |
-| `conftest.py` | With `DVP_SINGLE=1`, registers embedded modules for the tests |
+| `dev/darkvaderpsy_gui.py` | GUI and built-in modules (sentiment, faces, objects, metadata, OSINT, recon, circle, triangulation) |
+| `dev/generate_circle.py` | Geodesic KML circle generation |
+| `dev/triangulationv1.py` | OpenCellID / Unwired Labs trilateration and folium map |
+| `dev/Nikto-Nmap-Amass.sh` | Amass → Nmap → Nikto reconnaissance script |
+| `dev/build_single.py` | Generates and verifies `darkvaderpsy.py` |
+| `dev/test_build_single.py` | Build, integrity and `DVP_SINGLE` mode tests |
+| `dev/test_integration_smoke.py` | Integration smoke tests: circle, log bridge, Linux guard, `_kill`/`spare` |
+| `dev/conftest.py` | With `DVP_SINGLE=1`, registers embedded modules for the tests |
 
 ### Security and best practices
 
@@ -304,5 +308,3 @@ DVP_SINGLE=1 python3 -m pytest -q    # tests against the embedded modules in the
 - Haar detection needs an OpenCV version that ships the XML (`opencv-python<5`).
 - TextBlob/VADER are English-oriented; polarity may be unreliable in other
   languages.
-# the_project_osint
-# the_project_osint
