@@ -304,3 +304,4 @@ DVP_SINGLE=1 python3 -m pytest -q    # tests against the embedded modules in the
 - Haar detection needs an OpenCV version that ships the XML (`opencv-python<5`).
 - TextBlob/VADER are English-oriented; polarity may be unreliable in other
   languages.
+# the_project_osint
